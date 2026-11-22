@@ -30,6 +30,14 @@
   .barra i { position: absolute; top: 0; bottom: 0; width: 40%; border-radius: 4px; background: #6be52e; box-shadow: 0 0 10px #6be52e; animation: corre 1.1s ease-in-out infinite; }
   @keyframes corre { 0% { left: -40%; } 100% { left: 100%; } }
   @media (prefers-reduced-motion: reduce) { .splash .marca .tr { animation: none; stroke-dashoffset: 0; } .barra i { animation-duration: 2.5s; } }
+  .splash.inst { justify-content: flex-start; overflow-y: auto; padding-top: 48px; padding-bottom: 32px; }
+  .inst-cod .c { font-size: 22px; }
+  .inst-passos { text-align: left; max-width: 320px; margin: 6px 0 0; padding-left: 22px; line-height: 1.7; font-size: 15px; }
+  .inst-passos .ic { font-size: 18px; }
+  .inst-bt { display: block; width: 100%; max-width: 320px; box-sizing: border-box; border: 0; border-radius: 14px; padding: 14px; font-weight: 800; font-size: 16px; background: #6be52e; color: #0b0b0b; text-decoration: none; text-align: center; margin-top: 6px; }
+  .inst-bt.sec { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.4); font-size: 14px; }
+  .inst-cod { margin-top: 10px; max-width: 320px; background: rgba(255,255,255,.08); border: 2px dashed rgba(255,255,255,.35); border-radius: 14px; padding: 12px; font-size: 14px; line-height: 1.5; }
+  .inst-cod .c { display: block; font-size: 22px; letter-spacing: 1px; margin-top: 4px; color: #6be52e; }
   #erro { display: none; max-width: 300px; line-height: 1.4; }
   #erro button { margin-top: 12px; border: 0; border-radius: 12px; padding: 12px 18px; font-weight: 800; font-size: 16px; background: #6be52e; color: #0b0b0b; }
 </style>
@@ -73,6 +81,31 @@
     document.close();
   }
 
+  // No celular, pelo navegador, o Força Teen mostra só a tela de instalar (o app de verdade abre pelo ícone).
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var movel = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  var partida = (location.search.match(/[?&]partida=([\w-]+)/) || [])[1] || '';
+  if (partida) { try { localStorage.setItem('ft_partida', partida); } catch (e) {} }
+  var pedidoInstalar = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedidoInstalar = e; var b = document.getElementById('bt-inst'); if (b) b.style.display = 'block'; });
+  function telaInstalar() {
+    var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    var cod = partida ? '<div class="inst-cod">🎮 Te chamaram pra uma partida!<br>Já tem o app? Abre ele, vai em <strong>Minigames → Jogar em dois</strong> e digita o código:<strong class="c">' + partida.toUpperCase() + '</strong></div>' : '';
+    var abrir = (!ios ? '<a class="inst-bt sec" href="intent://forcateen.github.io/' + (partida ? '?partida=' + partida : '') + '#Intent;scheme=https;package=com.android.chrome;end">Já instalei · abrir o app</a>' : '');
+    var passos = ios
+      ? '<ol class="inst-passos"><li>Toque em <strong>Compartilhar</strong> <span class="ic">⬆️</span> aqui embaixo no Safari</li><li>Escolha <strong>Adicionar à Tela de Início</strong> <span class="ic">➕</span></li><li>Toque em <strong>Adicionar</strong> e abra o Força Teen pelo ícone ⚡</li></ol>'
+      : '<button class="inst-bt" id="bt-inst" style="display:' + (pedidoInstalar ? 'block' : 'none') + '">⬇️ Instalar o Força Teen</button><ol class="inst-passos" id="inst-and"><li>Toque nos <strong>3 pontinhos</strong> ⋮ do Chrome</li><li>Escolha <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong></li><li>Abra o Força Teen pelo ícone ⚡</li></ol>';
+    document.querySelector('.splash').classList.add('inst'); document.querySelector('.splash').innerHTML =
+      '<svg class="marca" viewBox="-6 -6 112 112" aria-hidden="true" style="animation:none"><g fill="none" stroke="#6be52e" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><path d="M68.1 9.9A44 44 0 0 0 19.4 81.7L42 49L19 35Z"/><path transform="rotate(180 50 50)" d="M68.1 9.9A44 44 0 0 0 19.4 81.7L42 49L19 35Z"/></g></svg>' +
+      '<b>Instale o Força Teen</b><small style="opacity:.85;max-width:320px;line-height:1.5">O app fica na tela do seu celular igual aos outros, abre na hora e avisa quando tem novidade. 🔔</small>' +
+      passos + abrir + cod;
+    var bi = document.getElementById('bt-inst');
+    if (bi) bi.onclick = function () { if (!pedidoInstalar) return; pedidoInstalar.prompt(); pedidoInstalar.userChoice.then(function () { pedidoInstalar = null; bi.textContent = '✅ Pronto! Abra pelo ícone ⚡'; }); };
+  }
+  if (movel && !standalone && !/[?&]site=1/.test(location.search)) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', telaInstalar); else telaInstalar();
+  } else {
+
   var salvo = null;
   try { salvo = localStorage.getItem(CHAVE); } catch (e) {}
 
@@ -87,6 +120,7 @@
       document.getElementById('msg').style.display = 'none'; document.getElementById('barra').style.display = 'none';
       document.getElementById('erro').style.display = 'block';
     });
+  }
   }
 </script>
 </body>
