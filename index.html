@@ -68,7 +68,7 @@
       '<script>window.WEGO_API=' + JSON.stringify(API) + ';' +
       'if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}' +
       (atualizarDepois
-        ? 'setTimeout(function(){fetch(WEGO_API,{method:"POST",body:JSON.stringify({fn:"pagina",args:[]})}).then(function(r){return r.json();}).then(function(j){if(j.ok){var velho=null;try{velho=localStorage.getItem("' + CHAVE + '");}catch(e){}try{localStorage.setItem("' + CHAVE + '",j.r);}catch(e){}if(velho&&velho!==j.r){var b=document.createElement("button");b.textContent="\u2728 Tem novidade no Força Teen! Toque pra atualizar";b.style.cssText="position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:2147483000;border:0;border-radius:30px;padding:13px 20px;font:800 15px system-ui,sans-serif;color:#111;background:#ffd23f;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:92vw;cursor:pointer";b.onclick=function(){location.reload();};document.body.appendChild(b);}}}).catch(function(){});},5000);'
+        ? 'setTimeout(function(){fetch(WEGO_API,{method:"POST",body:JSON.stringify({fn:"pagina",args:[]})}).then(function(r){return r.json();}).then(function(j){if(j.ok){var velho=null;try{velho=localStorage.getItem("' + CHAVE + '");}catch(e){}try{localStorage.setItem("' + CHAVE + '",j.r);}catch(e){}if(velho&&velho!==j.r){var b=document.createElement("button");b.textContent="\u2728 Tem novidade no Força Teen! Toque pra atualizar";b.style.cssText="position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:2147483000;border:0;border-radius:30px;padding:13px 20px;font:800 15px system-ui,sans-serif;color:#111;background:#ffd23f;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:92vw;cursor:pointer";b.onclick=function(){location.reload();};document.body.appendChild(b);}}}).catch(function(){});},1500);'
         : '') +
       '<\/script>' +
       '<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a12a8">' +
@@ -76,9 +76,15 @@
       '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">' +
       '<meta name="apple-mobile-web-app-title" content="Força Teen">';
     html = html.replace('<base target="_top">', '').replace('<head>', '<head>' + extra);
-    document.open();
-    document.write(html);
-    document.close();
+    try { document.open(); document.write(html); document.close(); try { sessionStorage.removeItem('ft_rec'); } catch (x) {} } catch (e) { recuperar(e); }
+  }
+  function recuperar(e) {
+    var tent = 0; try { tent = +sessionStorage.getItem('ft_rec') || 0; sessionStorage.setItem('ft_rec', String(tent + 1)); } catch (x) {}
+    try { localStorage.removeItem(CHAVE); } catch (x) {}
+    if (tent < 1) { buscar().then(function (h) { montar(h, false); }).catch(function () { erroAmigavel(); }); } else erroAmigavel();
+  }
+  function erroAmigavel() {
+    try { document.open(); document.write('<body style="margin:0;background:#0b0b0b;color:#fff;font-family:system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px"><div><div style="font-size:46px">⚡</div><h2>Ops, algo deu errado</h2><p style="opacity:.8">Não foi nada que você fez. Toque no botão pra tentar de novo.</p><button onclick="try{localStorage.removeItem(\'wego_pagina\');sessionStorage.removeItem(\'ft_rec\');}catch(e){}location.reload()" style="border:0;border-radius:30px;padding:14px 24px;font:800 16px system-ui,sans-serif;background:#6be52e;color:#111">Tentar de novo</button></div></body>'); document.close(); } catch (x) {}
   }
 
   // No celular, pelo navegador, o Força Teen mostra só a tela de instalar (o app de verdade abre pelo ícone).
