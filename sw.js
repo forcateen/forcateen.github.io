@@ -1,6 +1,6 @@
 // Guarda os arquivos do app no celular pra ele abrir na hora, até com internet fraca.
 // E recebe as notificações do Força Teen, mesmo com o app fechado.
-const CACHE = 'forteen-v11';
+const CACHE = 'forteen-v12';
 const ARQUIVOS = ['./', 'index.html', 'manifest.json', 'logo.svg'];
 const API = 'https://script.google.com/macros/s/AKfycby_w7m1eiD_gHxD5GV0OdPoOHP89R3KsM2xwqJN1mObH53_ihz47rF3HHNzGU-VjoI6/exec';
 const ICONE = 'https://lh3.googleusercontent.com/d/1hAwCKsE-3rU0ytcpxge7nAXP8Ss7od_K';
