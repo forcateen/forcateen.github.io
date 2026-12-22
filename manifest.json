@@ -11,19 +11,19 @@
   "theme_color": "#0b0b0b",
   "icons": [
     {
-      "src": "https://lh3.googleusercontent.com/d/1hAwCKsE-3rU0ytcpxge7nAXP8Ss7od_K",
+      "src": "icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://lh3.googleusercontent.com/d/1hAwCKsE-3rU0ytcpxge7nAXP8Ss7od_K",
+      "src": "icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://lh3.googleusercontent.com/d/154LScc5O785TOhRuh8ZGbReS5WDvNH88",
+      "src": "icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -37,7 +37,7 @@
       "url": "./?aba=placar",
       "icons": [
         {
-          "src": "https://lh3.googleusercontent.com/d/1hAwCKsE-3rU0ytcpxge7nAXP8Ss7od_K",
+          "src": "icons/icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -50,7 +50,7 @@
       "url": "./?aba=hoje",
       "icons": [
         {
-          "src": "https://lh3.googleusercontent.com/d/1hAwCKsE-3rU0ytcpxge7nAXP8Ss7od_K",
+          "src": "icons/icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -62,7 +62,7 @@
       "url": "./?aba=mural",
       "icons": [
         {
-          "src": "https://lh3.googleusercontent.com/d/1hAwCKsE-3rU0ytcpxge7nAXP8Ss7od_K",
+          "src": "icons/icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
